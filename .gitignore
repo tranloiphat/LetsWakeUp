@@ -1,0 +1,32 @@
+# === OS & IDE ===
+.DS_Store
+.idea/
+*.iml
+.vscode/
+*.swp
+*.swo
+
+# === Environment / Secrets ===
+.env
+.env.local
+.env.*.local
+backend/.env
+mobile/.env
+
+# === Java / Maven (Backend) ===
+backend/target/
+backend/*.log
+backend/.mvn/timing.properties
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# === Node / React Native / Expo (Mobile) ===
+mobile/node_modules/
+mobile/.expo/
+mobile/dist/
+mobile/web-build/
+mobile/npm-debug.*
+mobile/yarn-debug.*
+mobile/yarn-error.*
+mobile/ios/Pods/
+mobile/android/.gradle/
+mobile/android/app/build/
