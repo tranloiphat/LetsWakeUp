@@ -2,6 +2,29 @@ spring:
   application:
     name: letswakeup-backend
 
+  datasource:
+    url: jdbc:mysql://127.0.0.1:${MYSQL_PORT:3307}/${MYSQL_DATABASE:letswakeup}?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=UTC&characterEncoding=UTF-8
+    username: ${MYSQL_USER:letswakeup_user}
+    password: ${MYSQL_PASSWORD:letswakeup_pass}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    # Chỉ KIỂM TRA Entity khớp với bảng MySQL, KHÔNG tự ý sửa bảng (Flyway lo việc đó)
+    hibernate:
+      ddl-auto: validate
+    # Tắt Open-Session-in-View để tránh query DB ngầm ở tầng Controller (best practice)
+    open-in-view: false
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+        jdbc:
+          time_zone: UTC
+
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+
 server:
   port: 8080
 
